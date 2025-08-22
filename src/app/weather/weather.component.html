@@ -1,0 +1,28 @@
+<div class="weather-container" style="max-width: 800px; margin: 0 auto; padding: 20px;">
+    <mat-form-field appearance="fill">
+        <mat-label>Select a city</mat-label>
+        <mat-select [(ngModel)]="selectedCity" (selectionChange)="getWeather()">
+            <mat-option value="">None</mat-option>
+            <mat-option *ngFor="let city of cities" [value]="city">{{ city }}</mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <div *ngIf="weatherData">
+        <h2>Weather in {{ selectedCity }} for the Next 5 Days</h2>
+        <div class="weather-grid">
+            <div *ngFor="let day of dailyWeather" class="weather-card">
+                <mat-card>
+                    <mat-card-header>
+                        <mat-card-title>{{ day.date | date:'fullDate' }}</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <p>Temperature: {{ day.data[0].main.temp }} °C</p>
+                        <p>Windspeed: {{ day.data[0].wind.speed }} m/s</p>
+                        <p>Description: {{ day.data[0].weather[0].description }}</p>
+                        <img [src]="'http://openweathermap.org/img/wn/' + day.data[0].weather[0].icon + '@2x.png'" alt="Weather icon">
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</div>
